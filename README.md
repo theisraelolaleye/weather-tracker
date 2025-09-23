@@ -1,40 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# WeatherTracker
 
-## Getting Started
+A modern, responsive weather tracking application built with Next.js 14, TypeScript, and Tailwind CSS. Get current weather conditions and 5-day forecasts for any location worldwide.
 
-First, run the development server:
+## Features
+
+- 🌤️ Current weather conditions with detailed metrics
+- 📊 5-day weather forecast
+- 📍 Geolocation support for current location weather
+- 🔍 City search functionality
+- 📱 Responsive design for mobile and desktop
+- ⚡ Fast data fetching with React Query caching
+- 🎨 Clean, modern UI with Tailwind CSS
+- 🛡️ TypeScript for type safety
+- 🌐 OpenWeatherMap API integration
+
+## Prerequisites
+
+- Node.js 18+
+- OpenWeatherMap API key (free at [openweathermap.org](https://openweathermap.org/api))
+
+## Installation
+
+1. Clone the repository:
+
+```bash
+git clone <repository-url>
+cd weather-tracker
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Create a `.env.local` file in the root directory:
+
+```env
+NEXT_PUBLIC_OPENWEATHER_API_KEY=your_api_key_here
+NEXT_PUBLIC_OPENWEATHER_BASE_URL=https://api.openweathermap.org/data/2.5
+```
+
+4. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+| Variable                           | Description                 | Required | Default                                   |
+| ---------------------------------- | --------------------------- | -------- | ----------------------------------------- |
+| `NEXT_PUBLIC_OPENWEATHER_API_KEY`  | Your OpenWeatherMap API key | Yes      | -                                         |
+| `NEXT_PUBLIC_OPENWEATHER_BASE_URL` | OpenWeatherMap API base URL | No       | `https://api.openweathermap.org/data/2.5` |
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/                    # Next.js App Router pages
+│   ├── layout.tsx         # Root layout
+│   ├── page.tsx           # Home page
+│   └── globals.css        # Global styles
+├── components/            # Reusable UI components
+│   ├── WeatherCard.tsx    # Current weather display
+│   ├── ForecastCard.tsx   # Forecast display
+│   ├── SearchBar.tsx      # Location search
+│   ├── LoadingSpinner.tsx # Loading states
+│   ├── ErrorMessage.tsx   # Error handling
+│   └── index.ts           # Component exports
+├── hooks/                 # Custom React hooks
+│   └── useWeather.ts      # Weather data hooks
+├── lib/                   # Utility libraries
+│   ├── http.ts            # Axios configuration
+│   └── weather.ts         # Weather API functions
+└── types/                 # TypeScript type definitions
+    ├── weather.ts         # Weather data types
+    ├── common.ts          # Common types
+    └── index.ts           # Type exports
+```
 
-## Learn More
+## Technologies Used
 
-To learn more about Next.js, take a look at the following resources:
+- **Next.js 14** - React framework with App Router
+- **TypeScript** - Type safety and better development experience
+- **Tailwind CSS** - Utility-first CSS framework
+- **React Query** - Server state management and caching
+- **Axios** - HTTP client for API requests
+- **Next/Image** - Optimized image loading
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+## Development Commands
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# Start development server
+npm run dev
 
-## Deploy on Vercel
+# Build for production
+npm run build
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Start production server
+npm start
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+# Run linting
+npm run lint
+```
